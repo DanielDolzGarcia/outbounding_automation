@@ -1,65 +1,36 @@
-# Outbounding Automation - Guía de Git y Workflows
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-Este documento establece las reglas del juego para todo el equipo (Frontend y Backend). Para mantener el repositorio limpio, organizado y evitar conflictos dolorosos, seguiremos este estándar de ramas y Pull Requests.
+## Getting Started
 
-## Arquitectura de Ramas
+First, run the development server:
 
-Tenemos las siguientes ramas principales protegidas:
-- `main`: Es la rama de **Producción**. El código aquí siempre debe funcionar. Las fusiones a `main` requieren aprobación previa mediante Pull Request (PR) y que el pipeline de Docker CI pase en verde.
-- `staging`: Rama de **Pre-producción**. Aquí probamos las integraciones de front y back antes de salir a `main`.
-- `development`: La rama base de **Integración Continua** del día a día.
-
-### Ramas de Trabajo (Features / Fixes)
-Nunca (¡NUNCA!) hagas commits directamente a `main`, `staging` o `development`. 
-Cada nueva tarea, mejora o arreglo debe tener su propia rama, creada SIEMPRE desde la rama `development`.
-
-**Nomenclatura Obligatoria:**
-- Equipo Frontend: `feat/front-nombre-de-tarea` o `fix/front-nombre-de-error`
-- Equipo Backend: `feat/back-nombre-de-tarea` o `fix/back-nombre-de-error`
-
-Ejemplo:
 ```bash
-# Asegúrate de estar en development actualizado
-git checkout development
-git pull origin development
-
-# Crea tu propia rama y muévete a ella
-git checkout -b feat/front-login-ui
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-## Cómo integrar tu código (Pull Requests)
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-Una vez terminas tu tarea en tu rama `feat/front-login-ui`:
-1. Haz tus commits: `git commit -m "feat(front): añado pantalla de login"`
-2. Sube tu rama al servidor remoto: `git push -u origin feat/front-login-ui`
-3. Ve a GitHub y abre un **Pull Request (PR)** apuntando hacia `development`.
+You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 
-> **Importante:** Tu código pasará por un bot (GitHub Actions). Si rompiste alguna dependencia o el linter llora, tu PR será bloqueado hasta que lo arregles.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Cómo resolver Conflictos de Merge
+## Learn More
 
-Si tú y otro compañero tocaron el mismo archivo (por ejemplo el `package.json` o un componente común), GitHub te dirá que hay conflictos y no te dejará hacer merge del PR. **No entres en pánico, no pasa nada**.
+To learn more about Next.js, take a look at the following resources:
 
-Para solucionarlo:
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-1. Baja los últimos cambios de `development` a tu ordenador:
-   ```bash
-   git checkout development
-   git pull origin development
-   ```
-2. Vuelve a la rama en la que estás trabajando:
-   ```bash
-   git checkout tu-rama-con-conflicto
-   ```
-3. "Fusila" (mergea) development dentro de tu rama:
-   ```bash
-   git merge development
-   ```
-4. Git te avisará de que hay conflictos. Abre Visual Studio Code, ve al sistema de control de versiones y verás los archivos en rojo. Ábrelos, decide si te quedas con tu código (Current Change), el de tu compañero (Incoming Change) o una mezcla de ambos.
-5. Cuando los hayas limpiado todos, guarda y haz el commit final del merge:
-   ```bash
-   git add .
-   git commit -m "chore: reso conflictos con development"
-   git push
-   ```
-¡Y listo! Tu Pull Request brillará en verde otra vez.
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
